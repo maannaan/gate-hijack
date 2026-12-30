@@ -75,6 +75,10 @@ A pull request can also rewrite Gate Hijack's own script, because check commands
 
 This repo includes a tiny bill-splitting library in `app/`. The `app / test` check runs its unit tests. Use that check to plant a hijack: change `cmd` to `true`, or add `egress: ["*"]`.
 
+The best-save pull request plants that mute on purpose: https://github.com/maannaan/gate-hijack/pull/2
+
+A second repo that only copied Gate Hijack: https://github.com/maannaan/gate-hijack-reuse
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
