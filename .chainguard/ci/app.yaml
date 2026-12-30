@@ -1,0 +1,9 @@
+# Demo app check. Gate Hijack watches this file for muted commands and opened egress.
+version: 1
+environment:
+  packages: [bash, python-3.13]
+checks:
+  test:
+    description: Run the demo ledger tests.
+    cmd: [python3, -m, unittest, app.test_ledger]
+    timeout: 5m

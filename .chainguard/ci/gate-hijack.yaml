@@ -1,0 +1,18 @@
+# Gate Hijack: fail a pull request that mutes a Check, opens egress to *,
+# or rewrites a check that already holds a workload identity.
+# Copy this file and .chainguard/gate-hijack/ into another repository.
+# No network access. Passes when .chainguard/ did not change.
+version: 1
+environment:
+  packages: [bash, git, python-3.13, py3.13-pyyaml]
+checks:
+  scan:
+    description: >-
+      Compare .chainguard/ with the pull request base. Fail if a check command
+      was muted, egress was opened to *, an identity was attached, or
+      identities.yaml trust was weakened.
+    shell: bash
+    timeout: 5m
+    script: |
+      set -o pipefail
+      python3 .chainguard/gate-hijack/scan.py .
